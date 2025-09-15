@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareAI Health Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="background-wave"></div>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-notes-medical"></i> CareAI Health Chatbot</h1>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="card health-details-card">
+                    <h2>Enter Your Health Details</h2>
+                    <form method="POST" action="/calculate">
+                        <div class="form-group">
+                            <label for="age">Age:</label>
+                            <input type="number" id="age" name="age" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender:</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm):</label>
+                            <input type="number" id="height" name="height" step="0.1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg):</label>
+                            <input type="number" id="weight" name="weight" step="0.1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="blood_pressure">Blood Pressure (mmHg):</label>
+                            <input type="text" id="blood_pressure" name="blood_pressure" placeholder="e.g., 119/79">
+                            <small class="optional-label">Optional</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="heart_rate">Heart Rate (bpm):</label>
+                            <input type="number" id="heart_rate" name="heart_rate" min="1">
+                            <small class="optional-label">Optional</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="sugar_level">Blood Sugar (mg/dL):</label>
+                            <input type="number" id="sugar_level" name="sugar_level" step="0.1" min="1">
+                            <small class="optional-label">Optional</small>
+                        </div>
+                        <button type="submit" class="btn-calculate">Calculate</button>
+                    </form>
+                </div>
+
+                {% if bmi or calories or water or blood_pressure or heart_rate or sugar_level %}
+                <div class="card metrics-card">
+                    <h2>Your Health Metrics</h2>
+                    <div class="metric-item">
+                        <i class="fas fa-weight"></i>
+                        <p><b>BMI:</b> {{ bmi }}</p>
+                    </div>
+                    {% if calories %}
+                    <div class="metric-item">
+                        <i class="fas fa-fire"></i>
+                        <p><b>Daily Calorie Needs:</b> {{ calories }} kcal</p>
+                    </div>
+                    {% endif %}
+                    {% if water %}
+                    <div class="metric-item">
+                        <i class="fas fa-tint"></i>
+                        <p><b>Daily Water Intake:</b> {{ water }} liters</p>
+                    </div>
+                    {% endif %}
+                    {% if blood_pressure %}
+                    <div class="metric-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <p><b>Blood Pressure:</b> {{ blood_pressure }} mmHg</p>
+                    </div>
+                    {% endif %}
+                    {% if heart_rate %}
+                    <div class="metric-item">
+                        <i class="fas fa-heart-rate"></i>
+                        <p><b>Heart Rate:</b> {{ heart_rate }} bpm</p>
+                    </div>
+                    {% endif %}
+                    {% if sugar_level %}
+                    <div class="metric-item">
+                        <i class="fas fa-sugar"></i>
+                        <p><b>Blood Sugar:</b> {{ sugar_level }} mg/dL</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="right-panel">
+                <div class="card chat-card">
+                    <h2>Ask a Health Question</h2>
+                    <form method="POST" action="/chat" class="chat-input-form">
+                        <div class="chat-input-group">
+                            <input type="text" name="query" placeholder="E.g., blood pressure, bmi, headache" required>
+                            <button type="button" class="icon-btn mic-btn"><i class="fas fa-microphone"></i></button>
+                            <button type="submit" class="btn-ask">Ask</button>
+                        </div>
+                    </form>
+
+                    {% if chat_response and not chat_history %} {# Only show if a single response and no history yet #}
+                    <div class="chatbot-response">
+                        <h2>Chatbot Response</h2>
+                        <div class="message bot-message">
+                            <p>{{ chat_response }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if chat_history %}
+                    <div class="chat-history">
+                        <h2>Chat History</h2>
+                        {% for item_query, item_response, timestamp in chat_history %}
+                        <div class="message user-message">
+                            <p>{{ item_query }}</p>
+                            <span class="timestamp">{{ timestamp }}</span>
+                        </div>
+                        <div class="message bot-message">
+                            <p>{{ item_response }}</p>
+                            <span class="timestamp">{{ timestamp }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

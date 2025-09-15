@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-blue: #4A90E2;
+    --light-blue: #EBF5FF;
+    --dark-blue: #2C3E50;
+    --green-accent: #5cb85c;
+    --light-grey: #F4F7FA;
+    --medium-grey: #D8DDE4;
+    --text-color: #333;
+    --card-bg: #FFFFFF;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-grey);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    padding: 30px 0; /* Add some vertical padding */
+    position: relative;
+    overflow-x: hidden; /* Prevent horizontal scroll due to wave */
+}
+
+.background-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250px; /* Adjust height as needed */
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+    clip-path: ellipse(120% 100% at 50% 0%); /* Creates a wave-like top edge */
+    z-index: -1;
+}
+
+.container {
+    background-color: transparent; /* Main container itself won't have a background */
+    width: 95%;
+    max-width: 1200px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: none; /* No shadow on the main container */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1; /* Ensure content is above the wave */
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+h1 {
+    color: var(--dark-blue);
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+h1 i {
+    color: var(--primary-blue);
+    margin-right: 10px;
+}
+
+h2 {
+    color: var(--dark-blue);
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--light-grey);
+    padding-bottom: 10px;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap; /* Allows panels to wrap on smaller screens */
+    gap: 30px;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+    min-width: 300px; /* Ensure panels don't get too small */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--dark-blue);
+    font-size: 0.95em;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--medium-grey);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.optional-label {
+    position: absolute;
+    right: 0;
+    top: 0; /* Align with label */
+    font-size: 0.8em;
+    color: #6c757d;
+    font-style: italic;
+    transform: translateY(-25px); /* Adjust based on label position */
+}
+
+
+/* Buttons */
+.btn-calculate, .btn-ask {
+    display: block;
+    width: 100%;
+    padding: 14px 25px;
+    background-color: var(--green-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 20px;
+}
+
+.btn-calculate:hover, .btn-ask:hover {
+    background-color: #4CAF50; /* Slightly darker green */
+    transform: translateY(-2px);
+}
+
+/* Metrics Section */
+.metrics-card h2 {
+    margin-bottom: 15px;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 1.05em;
+    color: var(--dark-blue);
+}
+
+.metric-item i {
+    color: var(--primary-blue);
+    margin-right: 12px;
+    font-size: 1.2em;
+    width: 25px; /* Fixed width for icon alignment */
+    text-align: center;
+}
+
+.metric-item p {
+    margin: 0;
+}
+.metric-item b {
+    font-weight: 600;
+}
+
+/* Chat Section */
+.chat-card {
+    height: 100%; /* Make chat card fill available height */
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-input-form {
+    margin-bottom: 25px;
+}
+
+.chat-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-input-group input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 18px;
+    border: 1px solid var(--medium-grey);
+    border-radius: 25px; /* Pill-shaped input */
+    font-size: 1em;
+}
+
+.chat-input-group input[type="text"]:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--primary-blue);
+    font-size: 1.3em;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+}
+
+.btn-ask {
+    width: auto; /* Override full width for this button */
+    padding: 12px 20px;
+    margin-top: 0;
+    border-radius: 25px; /* Pill-shaped button */
+}
+
+.chat-history, .chatbot-response {
+    flex-grow: 1; /* Allow chat history to fill space */
+    overflow-y: auto; /* Enable scrolling for chat history */
+    max-height: 400px; /* Limit height to prevent it from getting too tall */
+    padding-right: 10px; /* Space for scrollbar */
+    display: flex; /* Use flex to arrange messages */
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-history h2, .chatbot-response h2 {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    color: var(--dark-blue);
+    position: sticky; /* Keep header visible when scrolling */
+    top: 0;
+    background-color: var(--card-bg);
+    z-index: 2;
+    padding-bottom: 10px;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: 20px;
+    max-width: 85%;
+    position: relative;
+    font-size: 0.95em;
+    line-height: 1.5;
+    word-wrap: break-word; /* Ensure long words wrap */
+}
+
+.user-message {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+    align-self: flex-end; /* Align user messages to the right */
+    border-bottom-right-radius: 5px; /* Pointy tail */
+}
+
+.bot-message {
+    background-color: var(--green-accent);
+    color: white;
+    align-self: flex-start; /* Align bot messages to the left */
+    border-bottom-left-radius: 5px; /* Pointy tail */
+}
+
+.message .timestamp {
+    display: block;
+    font-size: 0.75em;
+    color: rgba(255, 255, 255, 0.7); /* Lighter color for timestamp */
+    margin-top: 5px;
+    text-align: right;
+}
+
+.user-message .timestamp {
+    color: rgba(44, 62, 80, 0.6); /* Darker timestamp for user messages */
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .main-content {
+        flex-direction: column;
+    }
+    .left-panel, .right-panel {
+        width: 100%;
+        min-width: unset;
+    }
+    .background-wave {
+        height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+        width: 100%;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    h2 {
+        font-size: 1.3em;
+    }
+    .form-group input, .form-group select, .btn-calculate, .btn-ask {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+    .chat-input-group {
+        flex-wrap: wrap; /* Allow chat input elements to wrap */
+    }
+    .chat-input-group input[type="text"] {
+        flex-basis: 100%; /* Take full width */
+        margin-bottom: 10px;
+    }
+    .icon-btn, .btn-ask {
+        flex-grow: 1; /* Allow buttons to expand */
+    }
+    .chat-history, .chatbot-response {
+        max-height: 300px; /* Adjust height for smaller screens */
+    }
+}
