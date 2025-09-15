@@ -1,6 +1,6 @@
 def calculate_bmi(weight, height):
     """Calculate BMI (weight in kg, height in cm)."""
-    height_m = height / 100  # Convert cm to meters
+    height_m = height / 100  
     bmi = weight / (height_m ** 2)
     return round(bmi, 2)
 
@@ -10,13 +10,12 @@ def calculate_calories(age, gender, height, weight):
         calories = 10 * weight + 6.25 * height - 5 * age + 5
     else:
         calories = 10 * weight + 6.25 * height - 5 * age - 161
-    # Adjust for moderate activity level (multiply by 1.5)
     return round(calories * 1.5, 2)
 
 def calculate_water_intake(weight):
     """Calculate daily water intake (ml per kg of body weight)."""
-    water_ml = weight * 35  # 35 ml per kg
-    return round(water_ml / 1000, 2)  # Convert to liters
+    water_ml = weight * 35  
+    return round(water_ml / 1000, 2) 
 
 def process_query(query):
     """Process health-related queries with simple keyword-based responses."""
