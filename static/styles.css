@@ -26,11 +26,11 @@ body {
     line-height: 1.6;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Align to top */
+    align-items: flex-start; 
     min-height: 100vh;
-    padding: 30px 0; /* Add some vertical padding */
+    padding: 30px 0; 
     position: relative;
-    overflow-x: hidden; /* Prevent horizontal scroll due to wave */
+    overflow-x: hidden; 
 }
 
 .background-wave {
@@ -38,23 +38,23 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    height: 250px; /* Adjust height as needed */
+    height: 250px; 
     background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
-    clip-path: ellipse(120% 100% at 50% 0%); /* Creates a wave-like top edge */
+    clip-path: ellipse(120% 100% at 50% 0%); 
     z-index: -1;
 }
 
 .container {
-    background-color: transparent; /* Main container itself won't have a background */
+    background-color: transparent; 
     width: 95%;
     max-width: 1200px;
     padding: 20px;
     border-radius: 12px;
-    box-shadow: none; /* No shadow on the main container */
+    box-shadow: none; 
     display: flex;
     flex-direction: column;
     gap: 20px;
-    z-index: 1; /* Ensure content is above the wave */
+    z-index: 1; 
 }
 
 .header {
@@ -89,13 +89,13 @@ h2 {
 
 .main-content {
     display: flex;
-    flex-wrap: wrap; /* Allows panels to wrap on smaller screens */
+    flex-wrap: wrap; 
     gap: 30px;
 }
 
 .left-panel, .right-panel {
     flex: 1;
-    min-width: 300px; /* Ensure panels don't get too small */
+    min-width: 300px;
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -113,7 +113,6 @@ h2 {
     box-shadow: var(--shadow-hover);
 }
 
-/* Form Group Styling */
 .form-group {
     margin-bottom: 18px;
     position: relative;
@@ -150,15 +149,15 @@ h2 {
 .optional-label {
     position: absolute;
     right: 0;
-    top: 0; /* Align with label */
+    top: 0; 
     font-size: 0.8em;
     color: #6c757d;
     font-style: italic;
-    transform: translateY(-25px); /* Adjust based on label position */
+    transform: translateY(-25px); 
 }
 
 
-/* Buttons */
+
 .btn-calculate, .btn-ask {
     display: block;
     width: 100%;
@@ -175,11 +174,10 @@ h2 {
 }
 
 .btn-calculate:hover, .btn-ask:hover {
-    background-color: #4CAF50; /* Slightly darker green */
+    background-color: #4CAF50; 
     transform: translateY(-2px);
 }
 
-/* Metrics Section */
 .metrics-card h2 {
     margin-bottom: 15px;
 }
@@ -196,7 +194,7 @@ h2 {
     color: var(--primary-blue);
     margin-right: 12px;
     font-size: 1.2em;
-    width: 25px; /* Fixed width for icon alignment */
+    width: 25px; 
     text-align: center;
 }
 
@@ -207,9 +205,9 @@ h2 {
     font-weight: 600;
 }
 
-/* Chat Section */
+
 .chat-card {
-    height: 100%; /* Make chat card fill available height */
+    height: 100%; 
     display: flex;
     flex-direction: column;
 }
@@ -228,7 +226,7 @@ h2 {
     flex-grow: 1;
     padding: 12px 18px;
     border: 1px solid var(--medium-grey);
-    border-radius: 25px; /* Pill-shaped input */
+    border-radius: 25px; 
     font-size: 1em;
 }
 
@@ -254,18 +252,18 @@ h2 {
 }
 
 .btn-ask {
-    width: auto; /* Override full width for this button */
+    width: auto; 
     padding: 12px 20px;
     margin-top: 0;
-    border-radius: 25px; /* Pill-shaped button */
+    border-radius: 25px; 
 }
 
 .chat-history, .chatbot-response {
-    flex-grow: 1; /* Allow chat history to fill space */
-    overflow-y: auto; /* Enable scrolling for chat history */
-    max-height: 400px; /* Limit height to prevent it from getting too tall */
-    padding-right: 10px; /* Space for scrollbar */
-    display: flex; /* Use flex to arrange messages */
+    flex-grow: 1; 
+    overflow-y: auto; 
+    max-height: 400px; 
+    padding-right: 10px; 
+    display: flex; 
     flex-direction: column;
     gap: 15px;
 }
@@ -274,7 +272,7 @@ h2 {
     font-size: 1.3em;
     margin-bottom: 15px;
     color: var(--dark-blue);
-    position: sticky; /* Keep header visible when scrolling */
+    position: sticky; 
     top: 0;
     background-color: var(--card-bg);
     z-index: 2;
@@ -288,37 +286,35 @@ h2 {
     position: relative;
     font-size: 0.95em;
     line-height: 1.5;
-    word-wrap: break-word; /* Ensure long words wrap */
+    word-wrap: break-word; 
 }
 
 .user-message {
     background-color: var(--light-blue);
     color: var(--dark-blue);
-    align-self: flex-end; /* Align user messages to the right */
-    border-bottom-right-radius: 5px; /* Pointy tail */
+    align-self: flex-end; 
+    border-bottom-right-radius: 5px;
 }
 
 .bot-message {
     background-color: var(--green-accent);
     color: white;
-    align-self: flex-start; /* Align bot messages to the left */
-    border-bottom-left-radius: 5px; /* Pointy tail */
+    align-self: flex-start; 
+    border-bottom-left-radius: 5px; 
 }
 
 .message .timestamp {
     display: block;
     font-size: 0.75em;
-    color: rgba(255, 255, 255, 0.7); /* Lighter color for timestamp */
+    color: rgba(255, 255, 255, 0.7); 
     margin-top: 5px;
     text-align: right;
 }
 
 .user-message .timestamp {
-    color: rgba(44, 62, 80, 0.6); /* Darker timestamp for user messages */
+    color: rgba(44, 62, 80, 0.6); 
 }
 
-
-/* Responsive Design */
 @media (max-width: 992px) {
     .main-content {
         flex-direction: column;
@@ -348,16 +344,16 @@ h2 {
         font-size: 1em;
     }
     .chat-input-group {
-        flex-wrap: wrap; /* Allow chat input elements to wrap */
+        flex-wrap: wrap; 
     }
     .chat-input-group input[type="text"] {
-        flex-basis: 100%; /* Take full width */
+        flex-basis: 100%; 
         margin-bottom: 10px;
     }
     .icon-btn, .btn-ask {
-        flex-grow: 1; /* Allow buttons to expand */
+        flex-grow: 1; 
     }
     .chat-history, .chatbot-response {
-        max-height: 300px; /* Adjust height for smaller screens */
+        max-height: 300px; 
     }
 }
