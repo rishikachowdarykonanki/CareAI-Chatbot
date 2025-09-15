@@ -5,7 +5,6 @@ def init_db():
     conn = sqlite3.connect("health_chatbot.db")
     cursor = conn.cursor()
     
-    # Create users table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
             user_id TEXT PRIMARY KEY,
@@ -22,7 +21,6 @@ def init_db():
         )
     """)
     
-    # Create chat history table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS chat_history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
