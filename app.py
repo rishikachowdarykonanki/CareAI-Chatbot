@@ -2,9 +2,8 @@ from flask import Flask, render_template, request, session
 import datetime
 
 app = Flask(__name__)
-app.secret_key = 'your-secret-key'  # Required for sessions
+app.secret_key = 'your-secret-key'  
 
-# In-memory chat history (later you can move this to SQLite)
 chat_history = []
 
 def calculate_bmi(height, weight):
@@ -12,7 +11,7 @@ def calculate_bmi(height, weight):
     return round(weight / (height_m ** 2), 2)
 
 def calorie_needs(age, gender, weight, height):
-    # Corrected Harris-Benedict BMR calculation
+   
     if gender == "Male":
         bmr = 88.36 + (13.4 * weight) + (4.8 * height) - (5.7 * age)
     else:
@@ -20,13 +19,13 @@ def calorie_needs(age, gender, weight, height):
     return round(bmr)
 
 def water_intake(weight):
-    return round(weight * 0.033, 2)  # liters
+    return round(weight * 0.033, 2)
 
 def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=None, heart_rate=None, sugar_level=None):
     query = query.lower()
     responses = []
 
-    # Check if no input values are provided
+   
     if all(v is None for v in [bmi, calories, water, blood_pressure, heart_rate, sugar_level]):
         return "Please enter your health details (age, gender, height, weight, etc.) to get personalized suggestions."
 
@@ -41,15 +40,15 @@ def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=
         else:  # bmi >= 30
             responses.append(f"Your BMI is {bmi}, indicating obesity. This is abnormal, so please consult a doctor for a comprehensive health plan.")
 
-    # Calorie-based suggestions
+ 
     if "calories" in query and calories is not None:
         responses.append(f"Your estimated daily calorie needs are {calories} kcal. Plan your meals to meet this requirement for energy balance.")
 
-    # Water intake suggestions
+ 
     if "water" in query and water is not None:
         responses.append(f"Aim to drink about {water} liters of water daily to stay hydrated.")
 
-    # Blood pressure suggestions
+  
     if "blood pressure" in query and blood_pressure is not None:
         try:
             sys, dia = map(int, blood_pressure.split('/'))
@@ -64,7 +63,7 @@ def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=
         except ValueError:
             responses.append("Invalid blood pressure format. Please enter as 'systolic/diastolic' (e.g., '120/80').")
 
-    # Heart rate suggestions
+   
     if "heart rate" in query and heart_rate is not None:
         try:
             hr = int(heart_rate)
@@ -75,7 +74,7 @@ def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=
         except ValueError:
             responses.append("Invalid heart rate. Please enter a numeric value (e.g., '75').")
 
-    # Blood sugar level suggestions
+ 
     if "sugar" in query and sugar_level is not None:
         try:
             sugar = float(sugar_level)
@@ -88,7 +87,7 @@ def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=
         except ValueError:
             responses.append("Invalid sugar level. Please enter a numeric value (e.g., '95').")
 
-    # General health query
+  
     if not responses and any(k in query for k in ["health", "check", "suggestion"]):
         health_status = []
         if bmi is not None:
@@ -128,11 +127,11 @@ def chatbot_response(query, bmi=None, calories=None, water=None, blood_pressure=
         else:
             responses.append("No health data available to provide suggestions.")
 
-    # Fallback response
+
     if not responses:
         return "I'm not sure what you're asking. Try asking about 'bmi', 'blood pressure', 'heart rate', 'sugar', or 'health' to get personalized suggestions."
     
-    # Combine responses
+
     return " ".join(responses)
 
 @app.route("/", methods=["GET"])
@@ -167,7 +166,7 @@ def calculate():
         calories = calorie_needs(age, gender, weight, height)
         water = water_intake(weight)
 
-        # Store values in session
+    
         session['bmi'] = bmi
         session['calories'] = calories
         session['water'] = water
@@ -175,7 +174,7 @@ def calculate():
         session['heart_rate'] = heart_rate
         session['sugar_level'] = sugar_level
 
-        # Debug print to check stored blood pressure
+    
         print(f"Stored blood pressure in session: {session['blood_pressure']}")
 
         return render_template(
@@ -195,7 +194,7 @@ def calculate():
 @app.route("/chat", methods=["POST"])
 def chat():
     query = request.form["query"]
-    # Debug print to check blood pressure before passing to chatbot
+
     print(f"Passing blood pressure to chatbot: {session.get('blood_pressure')}")
     
     response = chatbot_response(
